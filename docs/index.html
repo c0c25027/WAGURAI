@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>環喰 WAGURAI</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>if(location.search){const u=new URL(location.href);for(const k of ["auto","manual","taste","stage","film","seed","skill","q"])u.searchParams.delete(k);if(u.href!==location.href)location.replace(u.href)}</script>
+<canvas id="c"></canvas>
+<div id="ui"></div>
+<section id="loading" role="status" style="position:fixed;inset:0;z-index:999;background:#080812;color:#ffedcb;display:grid;place-content:center;text-align:center;font:16px/2 serif;letter-spacing:.16em">
+  <b style="font-size:clamp(40px,8vw,86px);color:#f3c87b">環喰</b>
+  <span>読み込み中…</span>
+</section>
+<script>
+(() => {
+  const screen=document.getElementById('loading');
+  const start=performance.now();
+  let timer;
+  function check(){
+    if(window.__ready){screen.remove();clearInterval(timer);return}
+    if(performance.now()-start>15000){
+      screen.querySelector('span').textContent='起動に時間がかかっています。WebGL2 と通信環境をご確認ください。';
+      if(!screen.querySelector('button')){
+        const button=document.createElement('button');
+        button.style.cssText='border:1px solid #ac894d;padding:.5em;margin-top:1em;color:#fff';
+        button.textContent='再読み込み';
+        button.onclick=()=>location.reload();
+        screen.append(button);
+      }
+    }
+  }
+  timer=setInterval(check,80);
+})();
+</script>
+
+<script>if(location.protocol==='file:')for(const k of ["sound","music-0","music-1","music-2","music-3","music-4","music-5","music-6","music-7","music-8","music-9","music-10","music-11","music-12","music-13","music-14","music-15","image"])document.write('<script defer src="pack/'+k+'.js"><\/script>')</script>
+<script defer src="app.js"></script>
+</body>
+</html>

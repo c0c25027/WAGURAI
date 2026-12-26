@@ -1,0 +1,53 @@
+# GitHub Actions を公開元に選んだ場合に手動で実行します。
+# 公開リポジトリでだけ配信します。非公開の間は、ジョブを実行しません
+# (GitHub Free では、非公開のリポジトリで Pages を使えないためです)。
+# はじめに1度だけ、Settings → Pages で、Source を「GitHub Actions」にします。
+name: ブラウザ版の公開
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 配信は1つずつ行い、実行中の配信は止めません
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: ビルドとテスト
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    # CI と同じ Node.js を使います
+    container: node:22-bookworm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: 依存の導入とビルド
+        run: bash scripts/setup.sh
+      - name: テスト
+        run: bash scripts/test.sh
+      - name: ゲーム本体の組み立て
+        run: node tools/site.mjs
+      - name: ゲーム本体のアップロード
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist-site
+
+  deploy:
+    name: 配信
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages への配信
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,24 @@
+# 依存とビルドの結果
+node_modules/
+dist/
+dist-*/
+__pycache__/
+*.pyc
+
+# 大きい配布物(リリースに添付します)
+*.exe
+*.mp4
+*.zip
+
+# 秘密情報と個人の設定
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude/settings.local.json
+
+.DS_Store
+Thumbs.db
+
+# 検査ツールの導入先
+.tools/

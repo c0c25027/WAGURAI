@@ -1,0 +1,50 @@
+# CI: main へのプッシュとプルリクエストごとに、秘密情報の検査・スクリプトの検査・ビルドとテストを実行します。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同じブランチで新しい実行が始まったら、古い実行を止めます
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: 秘密情報の検査(gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 過去のコミットも検査するため、全履歴を取得します
+          fetch-depth: 0
+      - name: 検査ツールの導入(版とチェックサムを固定)
+        run: |
+          bash scripts/ci_tools.sh install gitleaks shellcheck actionlint
+          bash scripts/ci_tools.sh path >> "$GITHUB_PATH"
+      - name: 全履歴の検査
+        run: gitleaks git --redact --no-banner
+      - name: スクリプトとワークフローの検査
+        run: |
+          shellcheck -x scripts/*.sh scripts/lib/*.sh tools/*.sh
+          actionlint
+
+  test:
+    name: ビルドとテスト
+    runs-on: ubuntu-latest
+    # Node.js の版をそろえるため、公式のコンテナイメージの中で実行します
+    container: node:22-bookworm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: 依存の導入とビルド
+        run: bash scripts/setup.sh
+      - name: テスト
+        run: bash scripts/test.sh

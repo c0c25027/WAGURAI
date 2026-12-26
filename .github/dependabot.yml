@@ -1,0 +1,12 @@
+# Dependabot の設定です。週に1回、更新のプルリクエストを作ります。
+# 検査ツール(scripts/ci_tools.sh)と Electron(tools/pack.mjs)は、版とハッシュを手で更新します。
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"

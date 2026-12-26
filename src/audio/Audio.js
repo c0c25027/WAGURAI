@@ -48,8 +48,8 @@ export class GameAudio {
   /** 音量の設定を反映します。 */
   apply() {
     if (!this.ctx) return;
-    this.gS.gain.value = this.set.master * this.set.sfx;
-    this.gB.gain.value = this.set.master * this.set.bgm * 0.18;
+    this.gS.gain.value = this.set.master * this.set.sfx * 0.25;
+    this.gB.gain.value = this.set.master * this.set.bgm * 0.12;
   }
   /** すべての音を読み込みます。 */
   async _load() {

@@ -9,9 +9,9 @@ function fake(){
  for(const n of ['town','town_x','title','ending'])audio.buf['bgm/'+n]={};
  return audio;
 }
-test('BGMだけを抑えて、ポーズ・非表示で消音し、ボス戦で復帰する',()=>{
- const a=fake();assert.ok(Math.abs(a.gB.gain.value-.1008)<1e-6);
- assert.ok(Math.abs(a.gS.gain.value-.72)<1e-6);
+test('BGMと効果音を抑えて、ポーズ・非表示で消音し、ボス戦で復帰する',()=>{
+ const a=fake();assert.ok(Math.abs(a.gB.gain.value-.0672)<1e-6);
+ assert.ok(Math.abs(a.gS.gain.value-.18)<1e-6);
  for(const [state,hidden,amount] of [['pause',false,0],['play',false,1],['play',true,0],['over',false,.48]]){
   a.scene(state,{phase:'boss'},null,hidden);assert.equal(a.bus.gain.value,amount);
  }

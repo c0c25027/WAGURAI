@@ -4,10 +4,8 @@
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
 ![Electron](https://img.shields.io/badge/Electron-47848F?logo=electron&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?logo=githubpages&logoColor=white)
 <!-- badges:end -->
 
 
@@ -18,7 +16,7 @@
 龍の頭を自分の胴体にくっつけて輪を閉じると、囲んだものをまとめて喰えます。
 灯りの町で生まれた40メートルの龍が、町や島から星や銀河まで喰い進み、最後には宇宙より大きくなります。
 
-[ブラウザで遊ぶ](https://c0c25027.github.io/WAGURAI/)　｜　[操作方法](#カーソルで輪を描く)　｜　[更新履歴](CHANGELOG.md)
+[操作方法](#カーソルで輪を描く)　｜　[更新履歴](CHANGELOG.md)
 
 ## このゲームの楽しいところ
 

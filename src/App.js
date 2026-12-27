@@ -1,3 +1,4 @@
+import { TouchControls } from './ui/Touch.js';
 import { veinLimit, dragonLoadout, dragonRank, sealPage } from './ui/DragonRank.js';
 import { Game } from './sim/Game.js';
 import { Bot } from './sim/Bot.js';
@@ -101,6 +102,7 @@ export class App {
     this.booth = this.taste ? new Booth(this) : null;
     this._text();
     this._input();
+    this.touch = new TouchControls(this);
   }
   /** 読み込みを終えてから、題名画面を出します。体験版では、題名を通らずに、町から始めます。 */
   async boot() {
@@ -138,17 +140,20 @@ export class App {
   /** 操作の受け取りを用意します。 */
   _input() {
     addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
       this.mouse.x = e.clientX;
       this.mouse.y = e.clientY;
       this.dev = 'mouse';
     });
     addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
       this._sound();
       // どのボタンでも、同じように働きます。押しても何も起きないボタンを作らないためです
       if (this.film && this.state === 'play') this._skip();
       else this.mouse.down = true;
     });
-    addEventListener('pointerup', () => {
+    addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'touch') return;
       this.mouse.down = false;
     });
     addEventListener('contextmenu', (e) => e.preventDefault());
@@ -283,7 +288,7 @@ export class App {
       pad = this._pad();
     let dir = null,
       on = (id) => (this.keymap.held(id, K) ? 1 : 0),
-      dash = this.mouse.down || !!on('cast') || !!pad?.dash;
+      dash = this.touch?.boost != null || this.mouse.down || !!on('cast') || !!pad?.dash;
     const S = this.save.d.set;
     // 「押すたびに切りかえ」では、息が切れるまで加速を続けます。加速しない龍には関わりません
     if (S.dash === 'tap' && !d.still) {
@@ -292,6 +297,7 @@ export class App {
       this.held = dash;
       dash = this.dashOn;
     }
+    if (this.dev === 'touch') return { dir: this.touch.direction(d), dash };
     if (S.steer === 'turn' && this.dev !== 'mouse') {
       // 「左右に曲がる」では、押している間だけ、今の向きから曲がります
       const x =
@@ -393,13 +399,13 @@ export class App {
     const elapsed = game.time - this.lessonAt;
     if (elapsed < 7 || this.helpStep) return;
     this.helpStep = 1;
-    const text = game.tutorial === 0 ? (this.dev === 'mouse' ? 'カーソルで円を描き、頭を自分の体へ' : 'ぐるっと一周し、頭を自分の体へ') :
+    const text = game.tutorial === 0 ? (this.dev === 'touch' ? (this.touch.options.mode === 'follow' ? '指で円を描き、頭を自分の体へ' : (this.touch.options.hand === 'left' ? '左' : '右') + 'の指を回して、頭を自分の体へ') : this.dev === 'mouse' ? 'カーソルで円を描き、頭を自分の体へ' : 'ぐるっと一周し、頭を自分の体へ') :
       game.tutorial === 1 ? '家が集まった場所で、大きく一周' :
-      (this.dev === 'mouse' ? '左クリックを長押し' : this.dev === 'pad' ? 'A ボタンを長押し' : this.keymap.label('cast') + ' を長押し');
+      (this.dev === 'touch' ? '技の印を長押し' : this.dev === 'mouse' ? '左クリックを長押し' : this.dev === 'pad' ? 'A ボタンを長押し' : this.keymap.label('cast') + ' を長押し');
     this.guide.guideTo(text, false);
   }
   _tip(i) {
-    const key = { mouse: 'クリック', key: this.keymap.label('cast'), pad: 'A ボタン' }[this.dev];
+    const key = { touch: '技', mouse: 'クリック', key: this.keymap.label('cast'), pad: 'A ボタン' }[this.dev];
     const T = ['光を一周し、頭を体につける', '成功！ 次は一度に8つ囲む', `<kbd>${key}</kbd> 押すと、技を出して加速`];
     this.guide.guideTo(T[i] || '', i === 0);
   }
@@ -722,6 +728,7 @@ export class App {
   }
   /** 1フレーム進めます。@param {number} rdt 実時間の秒 */
   tick(rdt) {
+    this.touch?.sync();
     const g = this.game;
     this.audio.scene(this.state,g,this.film,document.hidden);
     if (this.audio.log) this.audio.log.t += rdt;
@@ -817,7 +824,7 @@ export class App {
     this.audio.filmStart();
     this.film.after = after;
     this.view.roll(this.film);
-    C.open({ mouse: 'クリック', key: this.keymap.label('cast'), pad: 'A' }[this.dev]);
+    C.open({ touch: '技', mouse: 'クリック', key: this.keymap.label('cast'), pad: 'A' }[this.dev]);
     this.stop = this.slowmo = 0;
     this.hud.q.cur.classList.add('hide');
     this._music();

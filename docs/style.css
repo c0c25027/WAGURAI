@@ -306,3 +306,98 @@ body.filming #hud,body.filming #guide{visibility:hidden}
 
 .diff .seg button[data-v="hard"]:disabled{opacity:1;color:#beaf9b;background:#18131a;border-color:#826441;cursor:not-allowed}
 .hardSeal{display:inline-block;font:normal .86em/1.35 var(--mincho);width:1.35em;margin-right:.42em;border:1px solid #dbad60;color:#ffda95;text-align:center;transform:rotate(-6deg)}
+
+/* Touch controls share the existing HUD and menu typography. */
+#touchControls{position:fixed;inset:0;z-index:80;pointer-events:none;color:var(--gold)}
+#touchControls [hidden],#touchControls[hidden],body:not(.touchUI) .touchSetting,.touchUI #film .skip{display:none!important}
+#touchControls .field{position:absolute;inset:0;pointer-events:auto;touch-action:none}
+#touchControls button{position:absolute;pointer-events:auto;touch-action:none;min-height:44px;min-width:44px;font:600 16px var(--mincho);background:#100c09aa;color:#ffdf9b;border:1px solid #f0c36a88;border-radius:50%;-webkit-tap-highlight-color:transparent}
+#touchControls .cast{right:max(18vw,env(safe-area-inset-right));bottom:max(6%,env(safe-area-inset-bottom));width:clamp(60px,15vmin,86px);aspect-ratio:1;font:26px var(--brush);box-shadow:inset 0 0 0 4px #110e0b,inset 0 0 0 5px #dbb46c77}
+#touchControls.reverse .cast{right:auto;left:max(18vw,env(safe-area-inset-left))}
+#touchControls .held{background:#863d1ada;color:#fff}
+#touchControls .restGame{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));font:18px var(--sans);border:none;background:#07070d55}
+.touchUI #score{right:max(54px,calc(env(safe-area-inset-right) + 50px))}
+#touchControls .skipMovie{bottom:max(8px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));border-radius:4px;padding:0 18px}
+#touchControls .stick,#touchControls .stick i{position:absolute;pointer-events:none;border:1px solid #efc57488;background:#281e1822;border-radius:50%;width:112px;height:112px;top:-56px;left:-56px}
+#touchControls .stick i{top:39px;left:39px;width:32px;height:32px;background:#f0c36a70}
+#touchControls .bearing{position:absolute;top:-5px;left:-5px;width:10px;height:10px;pointer-events:none}
+#touchControls .bearing:after{content:'';display:block;width:100%;height:100%;border:solid #ffdf8d;border-width:2px 2px 0 0;transform:rotate(45deg);filter:drop-shadow(0 0 2px #100900)}
+.touchUI #ui{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.touchUI .scr{overflow:auto;overscroll-behavior:contain;justify-content:safe center}
+.touchUI .scr>*{flex-shrink:0}
+.touchUI button{touch-action:manipulation}
+.touchUI .set .row{min-height:44px}
+.touchUI .set .seg button{min-height:36px;min-width:40px}
+.touchUI .set .row input{min-height:40px}
+.touchUI .panel.set{font-size:max(1em,12px)}
+.touchUI #title nav button{min-height:32px}
+.touchUI #title .info{font-size:max(1em,11px)}
+@media(max-width:900px){
+ .touchUI .set .rows{grid-template-columns:1fr}
+ .touchUI #title h1{font-size:min(12em,20vh)}
+ .touchUI #title .t{margin-bottom:.6em}
+ .touchUI #title nav button{font-size:max(1.55em,14px);padding-block:.14em}
+ .touchUI #title .info{position:relative;inset:auto;margin:1em 0}
+ .touchUI .panel.set{padding:1em}
+ .touchUI .scr .btn{min-height:36px;font-size:max(1.25em,13px)}
+}
+@media(orientation:portrait){
+ .touchUI #title{font-size:clamp(10px,2.5vw,17px);padding-left:5vw}
+ .touchUI #title h1{font-size:11em}
+ .touchUI #title .t{font-size:1.5em}
+ .touchUI #title nav button{min-height:44px}
+ .touchUI #hud{font-size:clamp(8px,1.65vw,15px)}
+ .touchUI #map{font-size:.72em;bottom:13em}
+ .touchUI #gauge{max-width:86vw}
+ #touchControls .cast{right:7vw;bottom:15%}
+ #touchControls.reverse .cast{left:7vw}
+ .touchUI .scr:not(#title){font-size:clamp(10px,2.1vw,16px)}
+ .touchUI .cards{max-width:95vw;gap:1vw}
+ .touchUI .card{width:30vw;padding:1em .4em;height:auto;min-height:29em;overflow-wrap:anywhere}
+ .touchUI .card h3{font-size:1.45em}
+ .touchUI .forms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .touchUI .set .row input[type=range]{max-width:42vw}
+}
+
+.touchUI .rest .legend h3::after,.touchUI .card .key{display:none}
+.touchUI .rest{font-size:max(1em,11px)}
+.touchUI #title .gate,.touchUI #title .diff{font-size:max(1em,11px)}
+.touchUI .set .info{font-size:max(1em,12px)}
+.touchUI .panel.pick{font-size:max(1em,10px)}
+.touchUI .panel.pick .about{overflow:auto}
+.touchUI .field,.touchUI #touchControls button{-webkit-touch-callout:none}
+.touchUI .scr .panel{max-width:98%}
+@media(orientation:portrait){
+ .touchUI .panel.pick{display:flex;flex-direction:column;padding:1em;gap:1em;font-size:clamp(11px,2.2vw,16px)}
+ .touchUI .panel.pick .left,.touchUI .panel.pick .about{width:100%;flex:none}
+ .touchUI .panel.pick .forms{grid-template-columns:repeat(3,minmax(0,1fr));max-height:32vh;overflow:auto;padding:.25em}
+ .touchUI .panel.pick .about{max-height:none;overflow:visible}
+ .touchUI .panel.pick .about>.face{flex-basis:8em}
+ .touchUI .rest{flex-wrap:wrap;overflow:auto;justify-content:flex-start}
+ .touchUI .rest .col,.touchUI .rest .legend{flex:1 0 95%;max-height:none}
+ .touchUI .rest .col{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+ .touchUI .rest [data-a=finish]{margin:0}
+ .touchUI .lvup .foot{display:flex;flex-wrap:wrap;justify-content:center;max-width:96vw}
+ .touchUI #guide{font-size:1.65em}
+ .touchUI .scr>.forge,.touchUI .scr>.sealbook{font-size:1em;padding:.8em}
+}
+@media(max-width:760px) and (orientation:landscape){
+ .touchUI .panel.pick{grid-template-columns:1fr 1fr;gap:.6em}
+ .touchUI .forms{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .touchUI .panel.pick .about{position:sticky;top:0}
+ .touchUI .rest .col{flex-basis:13em}
+}
+
+
+.touchUI .set .info:not(.touchSetting),.touchUI .set .row:has([data-a=keys]){display:none}
+.touchUI .panel.pick .form .wins{flex-wrap:wrap;gap:.1em .35em;white-space:normal}
+.touchUI .forge footer{position:static}
+.touchUI .panel.pick .form{min-width:0}
+.touchUI #title nav .diff .seg button{min-height:36px;font-size:max(12px,1.15em);padding-inline:.6em}
+.touchUI .diff .seg button{padding-inline:.5em}
+.touchUI .lvup .card .g{max-width:100%}
+.touchUI .scr .panel.pick .about .diff button{min-height:36px}
+@media(orientation:portrait){
+ .touchUI .scr .panel.pick .about .diff button{padding-inline:.4em}
+ .touchUI .forge .veinlist.radarGrid{grid-template-rows:repeat(9,minmax(36px,1fr))}
+}

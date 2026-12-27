@@ -1438,7 +1438,7 @@ export class View {
     this.kick = damp(this.kick, 0, 7, rdt);
     const flat = 1.12 + asc * 0.045 + (game.melee || dread || necks ? 0 : .057*(game.growth||0)),
       pitch = flat + Math.min(0.045, this.lift || 0),
-      base = 66 * g * Math.pow(this._span(game), 0.42) * this.zoom * (this.range || 1),
+      base = 66 * g * Math.pow(this._span(game), 0.42) * this.zoom * (this.range || 1) * (this.touchRange || 1),
       far = this._far(game, base, pitch, dt);
     this.tall = damp(this.tall ?? 1, this._tall(game, base, pitch), 2.4, dt);
     this.wide = damp(this.wide ?? 1, game.sight && !game.sight.gone ? SKY_WIDE : 1, 2.6, dt);
@@ -1563,7 +1563,7 @@ export class View {
     this.zoom = 1.1 + (boss?.heads ? HYDRA_ZOOM : boss?.def.apex ? APEX_ZOOM : 0);
     this.low = this.kick = 0;
     this.tall = 1;
-    const D = 66 * d.g * Math.pow(this._span(this.game), 0.42) * this.zoom * (this.range || 1);
+    const D = 66 * d.g * Math.pow(this._span(this.game), 0.42) * this.zoom * (this.range || 1) * (this.touchRange || 1);
     this.dist = D;
     this.cam.position.set(d.x, Math.sin(pitch) * D, d.z + Math.cos(pitch) * D);
     this.cam.lookAt(d.x, 0, d.z - 1.5 * d.g);

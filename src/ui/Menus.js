@@ -93,7 +93,7 @@ export class Menus {
   title(save) {
     const d = save.d;
     this._open(
-      `<div class="scr" id="title"><small class="edition">v0.2.8</small><h1>環喰</h1><div class="t">囲めば、喰える。宇宙まで。</div><nav><button data-a="start">${d.runs ? '旅に出る' : 'はじめる'}</button>${this._diff(save)}${d.clears ? '<button data-a="again">輪廻の旅に出る</button>' : ''}${save.trials.map((q) => this._trial(q)).join('')}<button data-a="forms">龍を選ぶ</button><button data-a="meta">龍脈を育てる　${rankSummary(d)}</button><button data-a="records">記録を見る</button><button data-a="settings">設定</button>${this.app.home ? '<button data-a="home">紹介ページにもどる</button>' : ''}${this.app.canQuit ? '<button data-a="quit">やめる</button>' : ''}</nav><div class="info">魂 ${d.souls}　${save.longest ? `これまでの全長 ${save.longest}` : 'マウス・キーボード・ゲームパッドで遊べます'}${DEBUG ? '　確認用の版' : ''}</div></div>`,
+      `<div class="scr" id="title"><small class="edition">v0.3.0</small><h1>環喰</h1><div class="t">囲めば、喰える。宇宙まで。</div><nav><button data-a="start">${d.runs ? '旅に出る' : 'はじめる'}</button>${this._diff(save)}${d.clears ? '<button data-a="again">輪廻の旅に出る</button>' : ''}${save.trials.map((q) => this._trial(q)).join('')}<button data-a="forms">龍を選ぶ</button><button data-a="meta">龍脈を育てる　${rankSummary(d)}</button><button data-a="records">記録を見る</button><button data-a="settings">設定</button>${this.app.home ? '<button data-a="home">紹介ページにもどる</button>' : ''}${this.app.canQuit ? '<button data-a="quit">やめる</button>' : ''}</nav><div class="info">魂 ${d.souls}　${save.longest ? `これまでの全長 ${save.longest}` : 'マウス・キーボード・ゲームパッドで遊べます'}${DEBUG ? '　確認用の版' : ''}</div></div>`,
     );
   }
   /**

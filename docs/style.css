@@ -485,3 +485,16 @@ dialog.worldBook{margin:auto;position:fixed;inset:0;box-sizing:border-box;width:
  .worldBook h2,.worldBook p{grid-column:2;text-align:left;align-self:center;margin:0}
  .worldBook p{font-size:14px}
 }
+
+/* 小さな窓では、文字が読めない大きさまで縮まないように下限を設けます。地図の大きさは変えません。 */
+@media(max-width:1180px),(max-height:660px){
+ body:not(.touchUI) #hud{font-size:calc(max(1em,11.5px)*var(--text,1))}
+ body:not(.touchUI) #map{font-size:calc(var(--u)*1.02)}
+ body:not(.touchUI) #toast{bottom:calc(var(--u)*24 + 12px)}
+ body:not(.touchUI) :is(#map p,#map.abyss::after){font-size:11px}
+}
+/* 遊び始める前に、全画面をすすめる画面です。 */
+dialog.wideBook{padding:26px 30px}
+.wideBook svg{height:64px;margin:0 auto 10px}
+.wideBook .forward,.wideBook .back{flex:1}
+.wideBook .back{border:1px solid #b8955899}
